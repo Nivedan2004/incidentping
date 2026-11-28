@@ -15,6 +15,10 @@ without switching between multiple dashboards.
 
 [Watch the full demo on Loom](https://www.loom.com/share/0710368ee0c84d3b8fb3666497e1f6da)
 
+In this text conversation, IncidentPing confirms that the intentional test error is still the latest Sentry issue and identifies the file and line where it occurred.
+
+<img src="assets/incidentping-sentry-text-conversation.png" alt="Text conversation showing IncidentPing identifying Sentry issue PORTFOLIO-8 as an intentional test error at line 22 of app/api/sentry-example-api/route.ts" width="360">
+
 ## Features
 
 - Automatic incident alerts through Linq.
@@ -49,28 +53,31 @@ without switching between multiple dashboards.
 
 ## Example Conversation
 
-Engineer:
+In this illustrative SMS exchange, an on-call engineer investigates a checkout error.
 
-> What caused PORTFOLIO-7, and which file is responsible?
+**IncidentPing**
 
-IncidentPing:
+> New Sentry issue CHECKOUT-42. `POST /api/checkout` returned HTTP 500
+> after a database query timed out.
 
-> The incident originated in
-> app/api/sentry-example-api/route.ts.
-> The error was intentionally generated to simulate
-> a database connection timeout.
+**Engineer**
 
-Engineer:
+> Where did it time out? Did anything change in that code recently?
 
-> Is my website currently up?
+**IncidentPing**
 
-IncidentPing:
+> The latest Sentry stack trace points to the inventory lookup in
+> `src/checkout/inventory.ts:87`. A recent GitHub commit added a warehouse
+> filter to that query. I'd start by checking the query plan for the new filter.
 
-> Your website returned HTTP 200 with a response
-> time to receive headers of 269 milliseconds.
+**Engineer**
 
-These examples are based on a controlled incident
-simulation and a live website health check.
+> Is the storefront still responding?
+
+**IncidentPing**
+
+> The storefront homepage returned HTTP 200 in 269 ms. Checkout still
+> needs a separate check.
 
 ## Investigation Tools
 
