@@ -9,6 +9,12 @@ engineers about application errors and lets them
 investigate incidents through natural language
 without switching between multiple dashboards.
 
+## Demo
+
+[![Animated preview of IncidentPing investigating an incident over SMS](https://cdn.loom.com/sessions/thumbnails/0710368ee0c84d3b8fb3666497e1f6da-858a6bf0a22ac489.gif)](https://www.loom.com/share/0710368ee0c84d3b8fb3666497e1f6da)
+
+[Watch the full demo on Loom](https://www.loom.com/share/0710368ee0c84d3b8fb3666497e1f6da)
+
 ## Features
 
 - Automatic incident alerts through Linq.
